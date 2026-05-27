@@ -113,32 +113,32 @@ export class CubeRenderer {
       mats[2] = this.faceMaterial(FACE_COLORS[state.faces[0][idx]]);
     }
     if (y === -1) {
-      const row = 1 - (z + 1); // z=1->0(top when view from below), z=-1->2
+      const row = 1 - z; // z=1->0, z=0->1, z=-1->2
       const col = x + 1;
       const idx = row * 3 + col;
       mats[3] = this.faceMaterial(FACE_COLORS[state.faces[1][idx]]);
     }
     if (z === 1) {
-      const row = 1 - (y + 1); // y=1->0(top), y=-1->2(bottom)
+      const row = 1 - y; // y=1->0(top), y=0->1, y=-1->2(bottom)
       const col = x + 1;
       const idx = row * 3 + col;
       mats[4] = this.faceMaterial(FACE_COLORS[state.faces[2][idx]]);
     }
     if (z === -1) {
-      const row = 1 - (y + 1);
-      const col = 1 - (x + 1); // mirror x for back face
+      const row = 1 - y;
+      const col = 1 - x; // mirror x for back face
       const idx = row * 3 + col;
       mats[5] = this.faceMaterial(FACE_COLORS[state.faces[3][idx]]);
     }
     if (x === -1) {
-      const row = 1 - (y + 1);
+      const row = 1 - y;
       const col = z + 1;
       const idx = row * 3 + col;
       mats[1] = this.faceMaterial(FACE_COLORS[state.faces[4][idx]]);
     }
     if (x === 1) {
-      const row = 1 - (y + 1);
-      const col = 1 - (z + 1);
+      const row = 1 - y;
+      const col = 1 - z; // mirror z for right face
       const idx = row * 3 + col;
       mats[0] = this.faceMaterial(FACE_COLORS[state.faces[5][idx]]);
     }
